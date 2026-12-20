@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Arndt Design</title>
+<meta name="description" content="Contact Arndt Design.">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">A.D.</a>
+  <ul>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="block page" >
+  <h2>Contact</h2>
+  <div class="orn">&#10086; &#10086; &#10086;</div>
+  <p class="direct">Call or text: <a href="tel:+15074295585">(507) 429-5585</a><br>Email: <a href="mailto:Darndt209@yahoo.com">Darndt209@yahoo.com</a></p>
+  <form action="mailto:Darndt209@yahoo.com" method="post" enctype="text/plain">
+    <input type="text" name="name" placeholder="Your name" required>
+    <input type="email" name="email" placeholder="Your email" required>
+    <textarea name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+    <button type="submit">Send Telegram</button>
+  </form>
+</section>
+
+<footer>&copy; <span id="yr"></span> Arndt Design &bull; Winona, Minnesota</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
