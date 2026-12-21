@@ -15,7 +15,7 @@ nav a:hover,nav a.active{color:var(--gold)}
 .hero{position:relative;height:100vh;min-height:520px;overflow:hidden;background:radial-gradient(circle,#2a1d14,var(--ink));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .hero h1{font-family:'Abril Fatface',serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.5rem,17vw,15rem);line-height:.95}
 .row{display:flex;justify-content:center;gap:.03em}
-.letter{position:relative;display:block;isolation:isolate;overflow:hidden;padding:0;background:hsl(var(--h) 55% 38%);animation:pulse 6s ease-in-out infinite;animation-delay:calc(var(--n) * -.5s)}
+.letter{position:relative;display:block;isolation:isolate;overflow:hidden;padding:0;background:#000!important;mix-blend-mode:screen;animation:pulse 6s ease-in-out infinite;animation-delay:calc(var(--n) * -.5s)}
 @keyframes pulse{50%{background:hsl(calc(var(--h) + 40) 60% 30%)}}
 .letter video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .letter b{position:relative;z-index:1;display:block;padding:0 .015em;background:#000;color:#fff;font-weight:400;mix-blend-mode:multiply}
