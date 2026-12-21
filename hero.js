@@ -1,4 +1,5 @@
 // One video per letter. If a clip file is missing, a themed canvas animation plays instead.
+// Everything is paused (still frame) until the letter is hovered, focused, or tapped.
 const themes = [
   {file:'videos/a-dinosaurs.mp4', scene:'dino'},
   {file:'videos/r-rust-survival.mp4', scene:'embers'},
@@ -67,21 +68,37 @@ const scenes = {
 
 document.querySelectorAll('.letter').forEach((el, n) => {
   el.style.background = INK; el.style.animation = 'none';
+  el.tabIndex = 0;
   const cv = document.createElement('canvas');
   cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:0';
   el.prepend(cv);
   const ctx = cv.getContext('2d'), st = {};
-  const fit = () => { cv.width = el.clientWidth; cv.height = el.clientHeight; };
+  const draw = (ms) => scenes[themes[n].scene](ctx, cv.width, cv.height, ms/1000, st);
+  let lastMs = 0, playing = false, raf = 0;
+  const fit = () => { cv.width = el.clientWidth; cv.height = el.clientHeight; draw(lastMs); };
   fit(); new ResizeObserver(fit).observe(el);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  scenes[themes[n].scene](ctx, cv.width, cv.height, 0, st);
-  if(!reduce) requestAnimationFrame(function l(ms){ scenes[themes[n].scene](ctx,cv.width,cv.height,ms/1000,st); requestAnimationFrame(l); });
 
-  // Real clip, if present, plays above the animation
+  // Real clip, if present, plays above the animation (only while hovered)
   const v = document.createElement('video');
-  v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+  v.muted = true; v.loop = true; v.autoplay = false; v.playsInline = true; v.preload = 'auto';
   v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1';
   v.addEventListener('error', () => v.remove());
+  v.addEventListener('loadeddata', () => { if (!playing) v.currentTime = 0.05; });
   v.src = themes[n].file;
-  el.prepend(v); v.play().catch(()=>{});
+  el.prepend(v);
+
+  const loop = (ms) => { if (!playing) return; lastMs = ms; draw(ms); raf = requestAnimationFrame(loop); };
+  const start = () => {
+    if (playing) return; playing = true;
+    if (!reduce) raf = requestAnimationFrame(loop);
+    v.play().catch(()=>{});
+  };
+  const stop = () => { playing = false; cancelAnimationFrame(raf); v.pause(); };
+
+  el.addEventListener('mouseenter', start);
+  el.addEventListener('mouseleave', stop);
+  el.addEventListener('focus', start);
+  el.addEventListener('blur', stop);
+  el.addEventListener('touchstart', () => { playing ? stop() : start(); }, {passive:true});
 });
